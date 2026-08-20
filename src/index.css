@@ -7,36 +7,36 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
+  
   body {
     overflow-x: hidden;
+    background-image: url('/assets/images/marble-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
   }
-}
 
-/* Marble Background overlay */
-.bg-marble-subtle {
-  background-image: linear-gradient(to bottom, rgba(248, 250, 252, 0.88), rgba(241, 245, 249, 0.94)), url('/assets/images/marble-bg.jpg');
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
-}
-
-.dark .bg-marble-subtle {
-  background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.98)), url('/assets/images/marble-bg.jpg');
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
+  .dark body, html.dark body {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.90), rgba(2, 6, 23, 0.94)), url('/assets/images/marble-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
 }
 
 /* Custom Glassmorphism */
 .glass-card {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .glass-card-dark {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.1);

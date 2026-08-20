@@ -29,7 +29,7 @@ const AppContent: React.FC = () => {
   }, [activeTab]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-marble-subtle text-slate-900 dark:text-slate-100 selection:bg-brand-500 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen flex flex-col text-slate-900 dark:text-slate-100 selection:bg-brand-500 selection:text-white transition-colors duration-200">
       {/* Top Navigation with Theme Toggle */}
       <Navbar
         onOpenBooking={() => setIsBookingOpen(true)}
