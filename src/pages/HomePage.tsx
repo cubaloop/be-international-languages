@@ -1,6 +1,5 @@
-import React from 'react';
-import { Sparkles, ArrowRight, CheckCircle2, MessageCircle, Compass, GraduationCap, Globe, BookOpen, Star, ShieldCheck, Video, Clock, Award, Users, ChevronRight, Zap } from 'lucide-react';
-import { FlagBanner3D } from '../components/3d/FlagBanner3D';
+import React, { useState } from 'react';
+import { Sparkles, ArrowRight, CheckCircle2, MessageCircle, Compass, GraduationCap, Globe, BookOpen, Star, ShieldCheck, Video, Clock, Award, Users, ChevronRight, Zap, Play, Volume2, Mic, Check } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 
@@ -17,42 +16,43 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { t, language: uiLang } = useLanguage();
   const { teacherProfile } = useAuth();
+  const [heroTab, setHeroTab] = useState<'English' | 'Spanish'>('English');
 
   return (
-    <div className="space-y-20 sm:space-y-28">
+    <div className="space-y-20 sm:space-y-28 transition-colors duration-200">
       
       {/* ===================== HERO SECTION ===================== */}
-      <section className="relative pt-6 sm:pt-10 overflow-hidden">
+      <section className="relative pt-8 sm:pt-14 overflow-hidden">
         
-        {/* Ambient Gradient Glows */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-brand-400/20 via-indigo-500/20 to-coral-400/20 rounded-full blur-3xl pointer-events-none -z-10" />
+        {/* Ambient Glows */}
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[380px] bg-gradient-to-tr from-brand-400/15 via-indigo-500/15 to-coral-400/15 dark:from-brand-600/10 dark:via-indigo-600/10 dark:to-coral-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-6">
             
             {/* Top Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 shadow-sm animate-pulse-subtle">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200/80 dark:border-brand-800 shadow-sm animate-pulse-subtle">
               <Sparkles className="w-4 h-4 text-coral-500" />
-              <span className="text-xs font-extrabold uppercase tracking-wider text-brand-900">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-brand-900 dark:text-brand-300">
                 {t.hero.badge}
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.15]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-[1.15]">
               {t.hero.titleStart}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 dark:from-brand-400 dark:via-brand-300 dark:to-indigo-400">
                 {t.hero.titleHighlight1}
               </span>{' '}
               {t.hero.titleAnd}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-coral-500 via-coral-600 to-rose-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-coral-500 via-coral-600 to-rose-600 dark:from-coral-400 dark:to-rose-400">
                 {t.hero.titleHighlight2}
               </span>{' '}
               {t.hero.titleEnd}
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
               {t.hero.subtitle}
             </p>
 
@@ -61,7 +61,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-base shadow-xl shadow-brand-500/25 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2.5 group"
+                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-base shadow-3d hover:shadow-3d-hover hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2.5 group"
               >
                 <Sparkles className="w-5 h-5 text-coral-300 group-hover:rotate-12 transition-transform" />
                 <span>{t.hero.ctaPrimary}</span>
@@ -71,7 +71,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={onOpenDiagnostic}
-                className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-brand-500 text-slate-800 font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 text-slate-800 dark:text-slate-100 font-bold text-sm shadow-card-light dark:shadow-none hover:shadow-card-light-hover transition-all flex items-center justify-center gap-2"
               >
                 <Compass className="w-4 h-4 text-coral-500" />
                 <span>{t.hero.ctaSecondary}</span>
@@ -79,14 +79,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* WhatsApp Quick Link */}
-            <div className="pt-1 flex items-center justify-center gap-2 text-xs text-slate-500">
+            <div className="pt-1 flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
               <span>Online from Dubai (UTC+4) •</span>
               <a
                 href="https://wa.me/971564317976?text=Hello%20Carol!%20I%20want%20to%20know%20more%20about%20Be%20International%20Language%20School"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 underline underline-offset-2"
+                className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 font-bold flex items-center gap-1 underline underline-offset-2"
               >
                 <MessageCircle className="w-3.5 h-3.5 fill-current" />
                 {t.hero.whatsappCta}
@@ -94,58 +94,167 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          {/* ================= 3D INTERACTIVE FLAGS CANVAS ================= */}
-          <div className="mt-10 lg:mt-14 max-w-5xl mx-auto rounded-3xl p-2 bg-gradient-to-b from-white/90 to-slate-100/70 border border-slate-200/90 shadow-2xl backdrop-blur-xl relative group">
-            <div className="rounded-2xl overflow-hidden bg-slate-950 shadow-inner relative">
-              <FlagBanner3D className="h-[360px] sm:h-[420px]" />
+          {/* ================= MODERN BEHANCE-INSPIRED HERO CARD ================= */}
+          <div className="mt-12 lg:mt-16 max-w-5xl mx-auto">
+            <div className="relative rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 shadow-3d hover:shadow-3d-hover transition-all duration-300">
               
-              {/* Overlay Badges */}
-              <div className="absolute top-4 left-4 flex flex-wrap gap-2 pointer-events-none">
-                <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20 text-[11px] font-bold flex items-center gap-1.5">
-                  🇬🇧 🇺🇸 English (ESL & Business)
-                </span>
-                <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20 text-[11px] font-bold flex items-center gap-1.5">
-                  🇪🇸 🇲🇽 🇨🇴 Español (ELE & Immersion)
-                </span>
+              {/* Top Selector Bar */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-700">
+                <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-2xl">
+                  <button
+                    type="button"
+                    onClick={() => setHeroTab('English')}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                      heroTab === 'English'
+                        ? 'bg-brand-600 text-white shadow-md'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    <span>🇬🇧</span>
+                    <span>English Track (ESL & Business)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroTab('Spanish')}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                      heroTab === 'Spanish'
+                        ? 'bg-brand-600 text-white shadow-md'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    <span>🇪🇸</span>
+                    <span>Spanish Track (ELE & Immersion)</span>
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>1-on-1 Personalized Coaching</span>
+                </div>
               </div>
 
-              <div className="absolute top-4 right-4 hidden sm:flex pointer-events-none">
-                <span className="px-3 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 shadow-lg">
-                  🇦🇪 Dubai Base (GST / UTC+4)
-                </span>
+              {/* Main Interactive Preview Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+                
+                {/* Left: Simulation & Audio Wave Card */}
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="p-5 rounded-2xl bg-gradient-to-br from-brand-50 via-white to-indigo-50/40 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 border border-brand-100 dark:border-slate-700 shadow-card-light space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-800 dark:text-brand-300 text-[11px] font-extrabold uppercase">
+                        {heroTab === 'English' ? 'Live Scenario: Executive Negotiation' : 'Simulación: Entrevista Laboral en Español'}
+                      </span>
+                      <span className="text-xs font-bold text-brand-600 dark:text-brand-400 flex items-center gap-1">
+                        <Volume2 className="w-4 h-4" /> 80% Speaking
+                      </span>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-sm space-y-2">
+                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        {heroTab === 'English'
+                          ? '“Could you walk me through a complex project where you led cross-functional teams under tight deadlines?”'
+                          : '“¿Podrías explicarme una situación donde tuviste que negociar con clientes internacionales bajo presión?”'}
+                      </p>
+                      
+                      {/* Audio waveform visualization */}
+                      <div className="flex items-center gap-1 pt-2">
+                        {[40, 65, 30, 85, 95, 50, 70, 90, 45, 60, 80, 100, 75, 55, 90, 40, 70, 85, 50, 30, 60, 90, 45].map((h, i) => (
+                          <span
+                            key={i}
+                            className="w-1 bg-brand-500 rounded-full animate-pulse"
+                            style={{ height: `${h * 0.28}px`, animationDelay: `${i * 0.08}s` }}
+                          />
+                        ))}
+                        <span className="text-[11px] font-mono text-slate-400 ml-2">01:45</span>
+                      </div>
+                    </div>
+
+                    {/* Notion & AI Drill preview chip */}
+                    <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 pt-1">
+                      <span className="flex items-center gap-1.5">
+                        <Check className="w-4 h-4 text-emerald-500 font-bold" />
+                        Interactive STAR feedback generated
+                      </span>
+                      <span className="font-bold text-brand-600 dark:text-brand-400 cursor-pointer hover:underline" onClick={onOpenBooking}>
+                        Try in Trial Lesson →
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right: Teacher Quick Snapshot */}
+                <div className="lg:col-span-5 space-y-3">
+                  <div className="p-5 rounded-2xl bg-slate-900 text-white shadow-card-light space-y-4">
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={teacherProfile.avatar}
+                        alt="Carol Serra"
+                        className="w-14 h-14 rounded-2xl object-cover border-2 border-brand-400"
+                      />
+                      <div>
+                        <div className="font-bold text-base text-white">Carol Serra</div>
+                        <div className="text-xs text-brand-300">Lead Pedagogist & Language Coach</div>
+                        <div className="text-[11px] text-amber-400 font-bold flex items-center gap-1 mt-0.5">
+                          <Star className="w-3.5 h-3.5 fill-current" /> 5.0 (Dubai & Abu Dhabi)
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-center text-xs">
+                      <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                        <div className="text-slate-400 text-[10px] uppercase font-bold">First Session</div>
+                        <div className="text-emerald-400 font-extrabold text-sm">$0 Free Trial</div>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                        <div className="text-slate-400 text-[10px] uppercase font-bold">Level Roadmap</div>
+                        <div className="text-brand-300 font-extrabold text-sm">12 Weeks</div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={onOpenBooking}
+                      className="w-full py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-xs shadow-lg shadow-coral-500/25 transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      <span>{uiLang === 'es' ? 'Agendar Diagnóstico Gratuito' : 'Book Free Diagnostic'}</span>
+                    </button>
+                  </div>
+                </div>
+
               </div>
+
             </div>
           </div>
 
-          {/* Stats Ribbon */}
-          <div className="max-w-4xl mx-auto mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0 font-display font-extrabold text-xl">
+          {/* Stats Ribbon (3D shadow cards) */}
+          <div className="max-w-4xl mx-auto mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center flex-shrink-0 font-display font-extrabold text-xl shadow-inner">
                 80%
               </div>
               <div>
-                <div className="font-bold text-slate-900 text-sm">Active Speaking Time</div>
-                <div className="text-xs text-slate-500">You talk from minute 1</div>
+                <div className="font-bold text-slate-900 dark:text-white text-sm">Active Speaking Time</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">You talk from minute 1</div>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-coral-50 text-coral-600 flex items-center justify-center flex-shrink-0 font-display font-extrabold text-xl">
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-coral-50 dark:bg-coral-950 text-coral-600 dark:text-coral-400 flex items-center justify-center flex-shrink-0 font-display font-extrabold text-xl shadow-inner">
                 C1
               </div>
               <div>
-                <div className="font-bold text-slate-900 text-sm">Dual Fluency Mastery</div>
-                <div className="text-xs text-slate-500">C1 English & Native Spanish</div>
+                <div className="font-bold text-slate-900 dark:text-white text-sm">Dual Fluency Mastery</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">C1 English & Native Spanish</div>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 font-display font-extrabold text-xl">
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 font-display font-extrabold text-xl shadow-inner">
                 50m
               </div>
               <div>
-                <div className="font-bold text-slate-900 text-sm">Trial Diagnostic Session</div>
-                <div className="text-xs text-slate-500">With 12-week roadmap</div>
+                <div className="font-bold text-slate-900 dark:text-white text-sm">Trial Diagnostic Session</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">With 12-week roadmap</div>
               </div>
             </div>
           </div>
@@ -154,9 +263,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* ===================== TEACHER SPOTLIGHT: CAROL SERRA ===================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-brand-950 to-indigo-950 text-white p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-brand-950 to-indigo-950 text-white p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-3d hover:shadow-3d-hover transition-all duration-300">
           
-          {/* Subtle 3D background shapes */}
           <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -253,52 +361,52 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* ===================== FEATURES SECTION ===================== */}
+      {/* ===================== FEATURES SECTION (3D Shadow Cards) ===================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
             {t.features.tagline}
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
             {t.features.title}
           </h2>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
             {t.features.desc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center">
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-2 transition-all duration-300 space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shadow-inner">
               <GraduationCap className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">{t.features.card1Title}</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">{t.features.card1Desc}</p>
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">{t.features.card1Title}</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t.features.card1Desc}</p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-2 transition-all duration-300 space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-inner">
               <Globe className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">{t.features.card2Title}</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">{t.features.card2Desc}</p>
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">{t.features.card2Title}</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t.features.card2Desc}</p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-2 transition-all duration-300 space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-inner">
               <Zap className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">{t.features.card3Title}</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">{t.features.card3Desc}</p>
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">{t.features.card3Title}</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t.features.card3Desc}</p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-coral-50 text-coral-600 flex items-center justify-center">
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-2 transition-all duration-300 space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-coral-50 dark:bg-coral-950 text-coral-600 dark:text-coral-400 flex items-center justify-center shadow-inner">
               <Award className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">{t.features.card4Title}</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">{t.features.card4Desc}</p>
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">{t.features.card4Title}</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t.features.card4Desc}</p>
           </div>
 
         </div>
@@ -306,7 +414,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* ===================== DIAGNOSTIC TEST BANNER ===================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-3d hover:shadow-3d-hover transition-all duration-300">
           <div className="space-y-3 max-w-xl">
             <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
               {t.diagnostic.tagline}
@@ -335,17 +443,17 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
               {t.library.tagline}
             </span>
-            <h2 className="font-display text-3xl font-extrabold text-slate-900 mt-1">
+            <h2 className="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
               {t.library.title}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onNavigateTab('library')}
-            className="text-brand-600 hover:text-brand-700 font-bold text-sm flex items-center gap-1"
+            className="text-brand-600 dark:text-brand-400 hover:underline font-bold text-sm flex items-center gap-1"
           >
             <span>{uiLang === 'es' ? 'Ver toda la biblioteca' : 'Explore all masterclasses'}</span>
             <ChevronRight className="w-4 h-4" />
@@ -354,8 +462,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Card 1 */}
-          <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all space-y-4">
-            <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-900">
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-1.5 transition-all duration-300 space-y-4">
+            <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
               <img
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
                 alt="STAR method lesson"
@@ -369,21 +477,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Video className="w-6 h-6" />
                 </button>
               </div>
-              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-bold">
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[11px] font-bold">
                 🇬🇧 English • B2
               </span>
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-base">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base">
                 {uiLang === 'es' ? 'Dominando la Técnica STAR para Entrevistas de Trabajo' : 'Mastering the STAR Technique for English Job Interviews'}
               </h3>
-              <p className="text-xs text-slate-500 mt-1">22 min • Includes Downloadable PDF Worksheet</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">22 min • Includes Downloadable PDF Worksheet</p>
             </div>
           </div>
 
           {/* Card 2 */}
-          <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all space-y-4">
-            <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-900">
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-card-light dark:shadow-none hover:shadow-card-light-hover hover:-translate-y-1.5 transition-all duration-300 space-y-4">
+            <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
               <img
                 src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80"
                 alt="Spanish past tenses"
@@ -397,15 +505,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Video className="w-6 h-6" />
                 </button>
               </div>
-              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-bold">
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[11px] font-bold">
                 🇪🇸 Spanish • B1
               </span>
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-base">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base">
                 {uiLang === 'es' ? 'Español Conversacional: El Secreto de los Pasados' : 'Conversational Spanish: Essential Past Tenses'}
               </h3>
-              <p className="text-xs text-slate-500 mt-1">18 min • Visual storytelling method by Carol</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">18 min • Visual storytelling method by Carol</p>
             </div>
           </div>
         </div>
