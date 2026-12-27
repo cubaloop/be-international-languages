@@ -4,25 +4,26 @@ export const initialTeacher: TeacherProfile = {
   id: 'teacher-carol',
   name: 'Carol Serra',
   title: 'Certified Language Educator & Pedagogist',
-  headline: 'Certified Foreign Language Pedagogist (B.Ed & TESOL) 🌟 Speak Fluent English & Spanish with Confidence',
-  bio: 'Enthusiastic English and Spanish Teacher with a pedagogical degree. Experienced in teaching children, adolescents, and adults in Dubai & Abu Dhabi. Skilled in communicative methodologies, classroom management, and leveraging EdTech & AI tools to create engaging, student-centered learning environments.',
+  headline: 'Spanish & English Teacher | Certified DELE Examiner (Instituto Cervantes) | EF SET C2 Proficient | TESOL/TEFL',
+  bio: 'Enthusiastic Spanish and English Teacher and Certified DELE Examiner with a pedagogical degree. Experienced in teaching children, adolescents, and adults in Dubai & Abu Dhabi. Skilled in communicative methodologies, classroom management, and leveraging EdTech & AI tools to create engaging, student-centered learning environments.',
   avatar: '/assets/images/carol-serra.jpg',
-  location: 'Dubai, United Arab Emirates (GST / UTC+4)',
-  languages: ['English (C1 Advanced)', 'Spanish (Native)'],
+  location: 'Dubai & Abu Dhabi, United Arab Emirates (GST / UTC+4)',
+  languages: ['Spanish (Native)', 'English (C2 Proficient — EF SET 80/100)'],
   hourlyRate: 18,
   trialRate: 0,
   rating: 5.0,
   reviewsCount: 18,
   hoursTaught: 420,
   qualifications: [
-    "Bachelor's Degree in Foreign Languages (English-Spanish) - Pedagogical Specialization (2024)",
+    "Bachelor's Degree in Foreign Languages (English–Spanish) — Pedagogical Specialization (2024)",
+    'Certified DELE Examiner — Instituto Cervantes',
     'World TESOL Academy: 120-hour Accredited TESOL/TEFL Certification',
-    'EF SET English Certificate: C1 Advanced (Score 65/100)'
+    'EF SET English Certificate: C2 Proficient (80/100)'
   ],
   certifications: [
-    'A To Z Language Institute - Dubai, UAE (2026 - Present)',
-    'The Spanish School of Abu Dhabi - Summer Immersion Program',
-    'Carlos J. Finlay School / Language Academy (2022 - 2025)'
+    'The Spanish School of Abu Dhabi — Spanish Teacher (July 2026 – Present | Children to Adults)',
+    'A To Z Language Institute — English & Spanish Teacher, Dubai, UAE (May 2026 – November 2026)',
+    'Carlos J. Finlay School / Language Academy — Primary & Secondary Education (2022 – 2025)'
   ],
   videoUrl: 'https://www.youtube.com/embed/1mHjMNZZvFo',
   googleCalendarConnected: true,
@@ -30,10 +31,10 @@ export const initialTeacher: TeacherProfile = {
   zoomMeetingLink: 'https://zoom.us/j/84920194812',
   whatsapp: '+971564317976',
   specialties: [
-    'Business English & Workplace Simulations',
+    'Official DELE Exam Preparation (A1–C1)',
+    'Interactive Gamified Spanish (ELE) for Kids & Adults',
     'Conversational Spanish (ELE) for Expats',
-    'Job Interview Preparation (STAR Framework)',
-    'Accent Softening & Natural Cadence',
+    'Business English & Job Interview Prep (STAR)',
     'Accelerated 12-Week Fluency Roadmaps'
   ]
 };

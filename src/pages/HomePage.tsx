@@ -78,18 +78,20 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
 
-            {/* WhatsApp Quick Link */}
-            <div className="pt-1 flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            {/* WhatsApp Quick Link (Icon-Only Standard) */}
+            <div className="pt-1 flex items-center justify-center gap-3 text-xs text-slate-500 dark:text-slate-400">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              <span>Online from Dubai (UTC+4) •</span>
+              <span>Dubai & Abu Dhabi (UTC+4)</span>
               <a
-                href="https://wa.me/971564317976?text=Hello%20Carol!%20I%20want%20to%20know%20more%20about%20Be%20International%20Language%20School"
+                href="https://wa.me/971564317976"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 font-bold flex items-center gap-1 underline underline-offset-2"
+                aria-label="WhatsApp"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white shadow-sm transition-transform hover:scale-105"
               >
-                <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                {t.hero.whatsappCta}
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.51-8.41ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.69.97.98-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.82-9.94 9.82Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
+                </svg>
               </a>
             </div>
           </div>
@@ -514,6 +516,43 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {uiLang === 'es' ? 'Español Conversacional: El Secreto de los Pasados' : 'Conversational Spanish: Essential Past Tenses'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">18 min • Visual storytelling method by Carol</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== LOLO ESPAÑOL ARCADE SHOWCASE ===================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-gradient-to-r from-[#168A5C] via-[#1AA6A0] to-[#0E5948] text-white p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center gap-6 md:gap-10">
+          <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-[#FFFDF8] p-1.5 border-4 border-white/40 shadow-xl shrink-0">
+            <img
+              src="/assets/images/lolo_welcome.jpg"
+              alt="Lolo Mascot"
+              className="w-full h-full object-contain rounded-full"
+            />
+          </div>
+          <div className="flex-1 text-center md:text-left space-y-3">
+            <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-[11px] font-extrabold uppercase tracking-wider">
+              {uiLang === 'es' ? 'Nuevo · Juegos Interactivos ELE' : 'New · Interactive Spanish Games'}
+            </span>
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold">
+              {uiLang === 'es' ? '¡Aprende español jugando con Lolo!' : 'Play & Learn Spanish with Lolo!'}
+            </h2>
+            <p className="text-sm sm:text-base text-white/90 max-w-2xl">
+              {uiLang === 'es'
+                ? 'Ruleta mágica (Wordwall), Quiz rápido con cofres (Kahoot!/Blooket), Flashcards con voz (Quizlet) y Mapa Cultural (Genially) para niños, adultos y preparación DELE.'
+                : 'Spin wheels (Wordwall), gold-quest quizzes (Kahoot!/Blooket), voice flashcards (Quizlet) & cultural escape maps (Genially) for kids, adults & DELE prep.'}
+            </p>
+            <div className="pt-2">
+              <a
+                href="https://cubaloop.github.io/lolo-espanol-arcade/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FFFDF8] text-[#14201B] font-extrabold text-sm shadow-lg hover:scale-105 transition-transform"
+              >
+                <span>🎮 {uiLang === 'es' ? 'Abrir Lolo Español Arcade' : 'Open Lolo Español Arcade'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>

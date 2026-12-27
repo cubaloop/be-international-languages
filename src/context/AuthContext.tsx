@@ -32,7 +32,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
 
   const [teacherProfile, setTeacherProfile] = useState<TeacherProfile>(() => {
-    const saved = localStorage.getItem('be_teacher_profile');
+    const saved = localStorage.getItem('be_teacher_profile_v2');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -52,7 +52,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem('be_teacher_profile', JSON.stringify(teacherProfile));
+    localStorage.setItem('be_teacher_profile_v2', JSON.stringify(teacherProfile));
   }, [teacherProfile]);
 
   const loginAsAdmin = (user: string, pass: string): boolean => {
