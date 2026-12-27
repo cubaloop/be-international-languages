@@ -6,7 +6,7 @@ export const initialTeacher: TeacherProfile = {
   title: 'Certified Language Educator & Pedagogist',
   headline: 'Spanish & English Teacher | Certified DELE Examiner (Instituto Cervantes) | EF SET C2 Proficient | TESOL/TEFL',
   bio: 'Enthusiastic Spanish and English Teacher and Certified DELE Examiner with a pedagogical degree. Experienced in teaching children, adolescents, and adults in Dubai & Abu Dhabi. Skilled in communicative methodologies, classroom management, and leveraging EdTech & AI tools to create engaging, student-centered learning environments.',
-  avatar: '/assets/images/carol-serra.jpg',
+  avatar: './assets/images/carol-serra.jpg',
   location: 'Dubai & Abu Dhabi, United Arab Emirates (GST / UTC+4)',
   languages: ['Spanish (Native)', 'English (C2 Proficient — EF SET 80/100)'],
   hourlyRate: 18,

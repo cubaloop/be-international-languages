@@ -114,7 +114,7 @@ export const TeacherProfilePage: React.FC<TeacherProfilePageProps> = ({ onOpenBo
               </a>
 
               <a
-                href="/Carol_Serra_Spanish_Teacher_CV.pdf"
+                href="./Carol_Serra_Spanish_Teacher_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition-all flex items-center gap-2"

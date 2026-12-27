@@ -526,7 +526,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="rounded-3xl bg-gradient-to-r from-[#168A5C] via-[#1AA6A0] to-[#0E5948] text-white p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center gap-6 md:gap-10">
           <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-[#FFFDF8] p-1.5 border-4 border-white/40 shadow-xl shrink-0">
             <img
-              src="/assets/images/lolo_welcome.jpg"
+              src="./assets/images/lolo_welcome.jpg"
               alt="Lolo Mascot"
               className="w-full h-full object-contain rounded-full"
             />
