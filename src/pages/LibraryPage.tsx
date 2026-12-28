@@ -142,9 +142,12 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ onOpenBooking }) => {
                     {title}
                   </h3>
 
-                  <p className="text-xs text-slate-600 line-clamp-2">
-                    {desc}
-                  </p>
+                  <details className="text-xs text-slate-600 rounded-xl bg-slate-50 px-3 py-2 border border-slate-100">
+                    <summary className="cursor-pointer font-semibold text-slate-700 select-none">
+                      {uiLang === 'es' ? 'Ver detalles de la clase' : 'Lesson details'}
+                    </summary>
+                    <p className="mt-2 leading-relaxed">{desc}</p>
+                  </details>
 
                   {/* Takeaways */}
                   <div className="space-y-1.5 pt-2 border-t border-slate-100">

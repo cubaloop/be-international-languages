@@ -143,6 +143,188 @@ export const initialLessons: Lesson[] = [
       'Cómo pedir adaptaciones dietéticas o platos especiales.',
       'Detalles culturales y cortesía natural.'
     ]
+  },
+  {
+    id: 'les-es-real-01',
+    title: 'Pronouns & Ser vs. Estar Mastery',
+    titleEs: 'Pronombres y el Secreto de Ser vs. Estar',
+    description: 'Clear visual framework contrasting permanent identity (ser) with states, locations, and feelings (estar).',
+    descriptionEs: 'Guía visual para dominar la identidad permanente (ser) frente a estados, lugares y emociones (estar).',
+    language: 'Spanish',
+    level: 'A1',
+    category: 'Grammar Lab',
+    categoryEs: 'Laboratorio de Gramática',
+    duration: '45 min',
+    videoUrl: 'https://www.youtube.com/embed/d23nE7w27V4',
+    thumbnail: './assets/images/lolo_welcome.jpg',
+    downloadableResourceUrl: 'https://cubaloop.github.io/lolo-espanol-arcade/',
+    resourceName: 'Play Interactive Deck — Lolo Arcade',
+    keyTakeaways: [
+      'Subject pronouns in real everyday conversation.',
+      'Visual rule: DOCTOR (Ser) vs. PLACE (Estar).',
+      'Adjectives that change meaning (ser listo / estar listo).'
+    ],
+    keyTakeawaysEs: [
+      'Pronombres personales en conversación real.',
+      'Regla visual: identidad (Ser) vs. estado/lugar (Estar).',
+      'Adjetivos que cambian de significado con ser y estar.'
+    ]
+  },
+  {
+    id: 'les-es-real-02',
+    title: "Stem-Changing 'Boot' Verbs (La Bota) & Reflexive Routines",
+    titleEs: "Verbos de 'La Bota' y Rutinas Reflexivas",
+    description: "Master e→ie, o→ue, and e→i stem changes visually with Carol's boot diagram and reflexive daily verbs.",
+    descriptionEs: 'Domina los cambios vocálicos e→ie, o→ue y e→i con el esquema visual de La Bota y verbos reflexivos.',
+    language: 'Spanish',
+    level: 'A2',
+    category: 'Grammar Lab',
+    categoryEs: 'Laboratorio de Gramática',
+    duration: '50 min',
+    videoUrl: 'https://www.youtube.com/embed/d23nE7w27V4',
+    thumbnail: './assets/images/lolo_thinking.jpg',
+    downloadableResourceUrl: 'https://cubaloop.github.io/lolo-espanol-arcade/',
+    resourceName: 'Practice Boot Verbs — Lolo Arcade',
+    keyTakeaways: [
+      'Why nosotros/vosotros stay outside the boot.',
+      'Reflexive pronouns (me, te, se, nos, os, se) in daily life.',
+      'Building a fluent morning-to-night story.'
+    ],
+    keyTakeawaysEs: [
+      'Por qué nosotros y vosotros quedan fuera de la bota.',
+      'Pronombres reflexivos en la rutina diaria.',
+      'Narrar tu día de principio a fin con fluidez.'
+    ]
+  },
+  {
+    id: 'les-es-real-03',
+    title: 'Birthday Celebrations & Hispanic Culture (B1.3)',
+    titleEs: 'Celebraciones y Cumpleaños en el Mundo Hispano (B1.3)',
+    description: 'Communicative speaking workshop exploring celebrations, polite invitations, wishes, and cultural traditions.',
+    descriptionEs: 'Taller comunicativo sobre celebraciones, invitaciones, deseos y tradiciones hispanas.',
+    language: 'Spanish',
+    level: 'B1',
+    category: 'Culture & Speaking',
+    categoryEs: 'Cultura y Conversación',
+    duration: '60 min',
+    videoUrl: 'https://www.youtube.com/embed/01j1p5V8a6E',
+    thumbnail: './assets/images/lolo_celebrate.jpg',
+    downloadableResourceUrl: 'https://cubaloop.github.io/lolo-espanol-arcade/',
+    resourceName: 'Play Culture Deck — Lolo Arcade',
+    keyTakeaways: [
+      'Polite invitations & accepting or declining naturally.',
+      'Subjunctive wishes: ¡Que cumplas muchos más!',
+      'Cultural comparisons across Spain, Latin America & UAE.'
+    ],
+    keyTakeawaysEs: [
+      'Invitar, aceptar y declinar con cortesía natural.',
+      'Deseos con subjuntivo: ¡Que lo pases genial!',
+      'Comparaciones culturales España, Latinoamérica y EAU.'
+    ]
+  },
+  {
+    id: 'les-es-real-04',
+    title: 'Travel Conversation Club: Airports, Cities & Culture',
+    titleEs: 'Club de Conversación: Viajes, Ciudades y Cultura',
+    description: 'Interactive speaking club focused on navigating real travel situations, asking tips, and sharing anecdotes.',
+    descriptionEs: 'Club de conversación interactivo para situaciones reales de viaje, recomendaciones y anécdotas.',
+    language: 'Spanish',
+    level: 'A2',
+    category: 'Expats & Travel',
+    categoryEs: 'Expatriados y Viajes',
+    duration: '60 min',
+    videoUrl: 'https://www.youtube.com/embed/01j1p5V8a6E',
+    thumbnail: './assets/images/lolo_explorer.jpg',
+    downloadableResourceUrl: 'https://cubaloop.github.io/lolo-espanol-arcade/',
+    resourceName: 'Play Escape Map — Lolo Arcade',
+    keyTakeaways: [
+      'Asking directions and local recommendations politely.',
+      'Role-plays for check-in, hotels & excursions.',
+      'Natural connectors for telling travel stories.'
+    ],
+    keyTakeawaysEs: [
+      'Pedir direcciones y recomendaciones locales con soltura.',
+      'Role-plays reales de check-in, hotel y excursiones.',
+      'Conectores naturales para contar anécdotas de viaje.'
+    ]
+  },
+  {
+    id: 'les-es-real-05',
+    title: 'Kids Immersion: Hobbies, Alphabet & Play (Ages 5–11)',
+    titleEs: 'Inmersión Infantil: Pasatiempos, Alfabeto y Juegos (5–11 años)',
+    description: 'Play-based visual lesson helping young learners talk about hobbies, sports, alphabet, and numbers with joy.',
+    descriptionEs: 'Clase visual lúdica para que los niños hablen de pasatiempos, deportes, alfabeto y números jugando.',
+    language: 'Spanish',
+    level: 'A1',
+    category: 'Kids Spanish',
+    categoryEs: 'Español para Niños',
+    duration: '40 min',
+    videoUrl: 'https://www.youtube.com/embed/d23nE7w27V4',
+    thumbnail: './assets/images/lolo_encourage.jpg',
+    downloadableResourceUrl: 'https://cubaloop.github.io/lolo-espanol-arcade/',
+    resourceName: 'Play Kids Arcade — Lolo Arcade',
+    keyTakeaways: [
+      'Expressing likes: me gusta / no me gusta.',
+      'Action verbs for games, music & weekend fun.',
+      'Spanish alphabet phonics & counting 1–100.'
+    ],
+    keyTakeawaysEs: [
+      'Expresar gustos: me gusta / no me gusta.',
+      'Verbos de acción para juegos, música y deporte.',
+      'Sonidos del alfabeto y números del 1 al 100.'
+    ]
+  },
+  {
+    id: 'les-es-real-06',
+    title: 'Complete Beginners Spanish Bootcamp (A1 Foundations)',
+    titleEs: 'Bootcamp Inicial de Español A1: Primeras Conversaciones',
+    description: 'Structured zero-to-speaking introduction covering greetings, pronunciation, numbers, gender, and core verbs.',
+    descriptionEs: 'Introducción estructurada desde cero: saludos, pronunciación, números, género y verbos esenciales.',
+    language: 'Spanish',
+    level: 'A1',
+    category: 'Beginners A1',
+    categoryEs: 'Principiantes A1',
+    duration: '90 min',
+    videoUrl: 'https://www.youtube.com/embed/d23nE7w27V4',
+    thumbnail: './assets/images/lolo_welcome.jpg',
+    downloadableResourceUrl: 'https://cubaloop.github.io/lolo-espanol-arcade/',
+    resourceName: 'Start A1 Game — Lolo Arcade',
+    keyTakeaways: [
+      'Confident Spanish self-introductions from Day 1.',
+      'Silent H, Ñ, RR and natural stress rules.',
+      'High-frequency verbs: ser, estar, tener, ir.'
+    ],
+    keyTakeawaysEs: [
+      'Presentarte en español desde la primera sesión.',
+      'H muda, Ñ, RR y acentuación natural.',
+      'Verbos esenciales: ser, estar, tener e ir.'
+    ]
+  },
+  {
+    id: 'les-es-real-07',
+    title: 'Heritage Speakers Workshop: Reading & Verb Accuracy',
+    titleEs: 'Taller para Hablantes de Herencia: Lectura y Verbos',
+    description: 'Targeted workshop refining reading comprehension, accent marks, and formal verb accuracy for bilingual learners.',
+    descriptionEs: 'Taller especializado para perfeccionar comprensión lectora, tildes y precisión verbal en alumnos bilingües.',
+    language: 'Spanish',
+    level: 'B2',
+    category: 'DELE & Fluency',
+    categoryEs: 'DELE y Fluidez',
+    duration: '60 min',
+    videoUrl: 'https://www.youtube.com/embed/d23nE7w27V4',
+    thumbnail: './assets/images/lolo_thinking.jpg',
+    downloadableResourceUrl: 'https://cubaloop.github.io/lolo-espanol-arcade/',
+    resourceName: 'Practice DELE B2 — Lolo Arcade',
+    keyTakeaways: [
+      'Spotting register shifts (casual vs. formal).',
+      'Mastering tricky verb agreements in real texts.',
+      'Exam-ready summarizing strategies.'
+    ],
+    keyTakeawaysEs: [
+      'Diferenciar registro coloquial frente a formal.',
+      'Precisión verbal en textos de lectura comprensiva.',
+      'Estrategias efectivas de resumen para exámenes.'
+    ]
   }
 ];
 

@@ -24,7 +24,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
 
   const [lessons, setLessons] = useState<Lesson[]>(() => {
-    const saved = localStorage.getItem('be_lessons');
+    const saved = localStorage.getItem('be_lessons_v2');
     return saved ? JSON.parse(saved) : initialLessons;
   });
 
@@ -43,7 +43,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [bookings]);
 
   useEffect(() => {
-    localStorage.setItem('be_lessons', JSON.stringify(lessons));
+    localStorage.setItem('be_lessons_v2', JSON.stringify(lessons));
   }, [lessons]);
 
   useEffect(() => {
