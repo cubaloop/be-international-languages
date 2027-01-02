@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cubaloop.github.io/be-international-languages/sitemap.xml
